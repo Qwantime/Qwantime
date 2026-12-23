@@ -5,7 +5,7 @@ I’m a full-stack engineer in Florianópolis, Brazil. I build web platforms, an
 **Open source**
 
 - [QtClean](https://github.com/Qwantime/qtclean) shows which project owns the files filling up a developer’s Mac, and clears what you choose. Rust and SwiftUI, with benchmarks you can run yourself.
-- [A terminal fix for Dreamshift](https://github.com/dreamshiftdev/dreamshift/pull/7534), an app that runs coding agents in the background.
+- [A terminal fix merged into Dreamshift](https://github.com/dreamshiftdev/dreamshift/pull/7534), an app that runs coding agents in the background.
 
 **On my site**
 
