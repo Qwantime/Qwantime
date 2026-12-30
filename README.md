@@ -2,11 +2,16 @@
 
 I’m a full-stack engineer in Florianópolis, Brazil. I build web platforms, and I write my own tools for working with coding agents.
 
-**Open source**
+**Contributions**
+
+- [FastMCP 4.32.0](https://github.com/punkpeye/fastmcp/pull/789) gives custom routes the address the client used. In [mcp-remote 0.20.1](https://github.com/punkpeye/mcp-remote/pull/435), I worked on recovering concurrent requests when a server drops the session.
+- In [Dreamshift](https://github.com/dreamshiftdev/dreamshift/pull/7534), I fixed a terminal pane that typed an old cursor reply into the shell when reopened. In [Tailor’s e2g](https://github.com/tailor-platform/e2g/pull/30), I fixed emoji widths in terminal images.
+- In [Blotato](https://github.com/blotato/contentskills/pull/162), I fixed a storyboard that lost its images when a video was renamed or copied.
+
+**My tools**
 
 - [QtClean](https://github.com/Qwantime/qtclean) shows which project owns the files filling up a developer’s Mac, and clears what you choose. Rust and SwiftUI, with benchmarks you can run yourself.
 - [qtbar-term](https://github.com/Qwantime/qtbar-term) is the terminal core of my Mac app. It can save the whole screen as terminal output and restore it in a new window. Rust, no dependencies.
-- [A terminal fix merged into Dreamshift](https://github.com/dreamshiftdev/dreamshift/pull/7534), an app that runs coding agents in the background.
 
 **On my site**
 
