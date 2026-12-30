@@ -34,3 +34,22 @@ fn unknown_options_do_not_generate_a_picture() {
     assert!(output.stdout.is_empty());
     assert!(String::from_utf8(output.stderr).unwrap().contains("--svg"));
 }
+
+#[test]
+fn both_grids_render_the_prompt_and_the_ring() {
+    let svg = include_str!("../screen.svg");
+    for name in ["full", "compact"] {
+        let (_, grid) = svg.split_once(&format!(r#"<g id="{name}""#)).unwrap();
+        let (grid, _) = grid.split_once("</g>").unwrap();
+        assert!(grid.contains("@@@@"));
+        assert!(grid.contains("url(#metal)"));
+        assert!(grid.contains("&#160;"));
+    }
+}
+
+#[test]
+fn extra_options_are_rejected_before_drawing() {
+    let output = run(&["--svg", "unexpected"]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(output.stdout.is_empty());
+}
