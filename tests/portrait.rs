@@ -14,7 +14,10 @@ fn terminal_restores_the_drawing() {
     let art = String::from_utf8(output.stdout).unwrap();
     assert_eq!(art.lines().count(), 46);
     assert!(art.lines().all(|line| line.is_ascii() && line.len() <= 106));
-    assert!(art.contains("@@@@"));
+    let middle = art.lines().nth(22).unwrap();
+    assert!(!middle[..34].trim().is_empty());
+    assert!(middle[34..68].trim().is_empty());
+    assert!(!middle[68..].trim().is_empty());
 }
 
 #[test]
@@ -36,14 +39,14 @@ fn unknown_options_do_not_generate_a_picture() {
 }
 
 #[test]
-fn both_grids_render_the_prompt_and_the_ring() {
+fn both_grids_keep_the_ring_open() {
     let svg = include_str!("../screen.svg");
     for name in ["full", "compact"] {
         let (_, grid) = svg.split_once(&format!(r#"<g id="{name}""#)).unwrap();
         let (grid, _) = grid.split_once("</g>").unwrap();
-        assert!(grid.contains("@@@@"));
+        assert!(!grid.contains('@'));
         assert!(grid.contains("url(#metal)"));
-        assert!(grid.contains("&#160;"));
+        assert!(grid.contains(&"\u{a0}".repeat(24)));
     }
 }
 

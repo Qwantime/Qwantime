@@ -12,11 +12,9 @@ I’ve spent nine years building websites, five in sports media. I work on the p
 
 **[Faster hotel searches on Bron-top](https://qt.studio/speed/#measured)**<br>I run a rental site with 5,000 listings. I got the query for 20 hotels down from 2,607 ms to 123 ms and checked that it returned the same prices in the same order.
 
-### The little computer above
+### Draw the Q in your terminal
 
-I drew it in Rust, one ray per character. Run `cargo run --locked` in [the profile repo](https://github.com/Qwantime/Qwantime) and [my terminal emulator](https://github.com/Qwantime/qtbar-term) will redraw it from a snapshot.
-
-I built that emulator so I could close the window while a coding agent kept working. [Replay the test](https://qt.studio/mac/#terminal-replay).
+Run `cargo run --locked` in [this repo](https://github.com/Qwantime/Qwantime). The drawing passes through [qtbar-term](https://github.com/Qwantime/qtbar-term), the Rust terminal emulator I wrote for my Mac. [Watch it restore a session](https://qt.studio/mac/#terminal-replay).
 
 <details>
 <summary>More code and five merged fixes</summary>
