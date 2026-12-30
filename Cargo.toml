@@ -1,0 +1,8 @@
+[package]
+name = "phosphor"
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[dependencies]
+qtbar-term = { git = "https://github.com/Qwantime/qtbar-term", rev = "58d9594bcbfbc0465d72d49624009aa347d36c2b" }

@@ -1,35 +1,19 @@
-[![Vladimir Trufanov, full-stack engineer in Florianópolis, Brazil. An illustration of the Hercílio Luz Bridge at dusk.](./floripa.svg)](https://qt.studio/)
+[![Vladimir Trufanov, full-stack engineer. The little computer is drawn in ASCII. Click for the Rust source.](./screen.svg)](https://github.com/Qwantime/Qwantime/blob/main/src/desk.rs)
 
-I’ve spent nine years building web software, five of them in sports media. I work with TypeScript, React, Node.js and PHP. A question I keep coming back to is how to change one thing without losing the work around it.
+I rebuild busy websites, including [my own rental site with 5,000 listings](https://qt.studio/work/bron-top/). I’ve spent nine years in web development, five in sports media. I work mostly with TypeScript, React, Node.js and PHP.
 
-**Available for remote work and contracts** from Brazil (UTC−3). [Portfolio](https://qt.studio/) / [Email](mailto:v@qt.studio)
+**Open to remote roles and contracts** from Florianópolis, Brazil (UTC−3). [Email me](mailto:v@qt.studio) / [Portfolio](https://qt.studio/)
 
-### A small problem from my desk
+### The checkbox that fooled my importer
 
-In this example from [broken-streams](https://github.com/Qwantime/broken-streams), an AI client receives two calls to `city_time`. The connection drops exactly here.
+An editor was rebuilding the front page in Payload while the newsroom kept publishing in WordPress. My first test import flagged **232,878 conflicts**.
 
-```text
-01   {"city":"Florianópolis"}
-02   {"city":"東
-```
+I grouped them by field. Almost all came from the checkbox that hides a story from search engines. WordPress left it blank. Payload saved it as “off.” I [fixed the comparison](https://qt.studio/work/cms-migration/) and ran the import again. The editor had **nine stories** to check.
 
-<details>
-<summary><strong>Which call can the client use?</strong></summary>
+### Things you can try
 
-Only the first. The second city might be Tokyo (東京) or another place starting with the same character. Closing the string would turn a fragment into a real request. The client should report the interruption, even if it keeps the first call.
+- [Creator Pulse](https://qt.studio/work/creator-pulse/). I built an AI video editor for a filmmaker. Try rewriting a caption. The cut stays in sync.
+- [broken-streams](https://github.com/Qwantime/broken-streams). Replay 69 test cases for AI clients, including a dropped connection halfway through a tool call.
+- [The computer above](https://github.com/Qwantime/Qwantime). I traced one ray per character in Rust. With `cargo run` in the profile repo, [my terminal emulator](https://github.com/Qwantime/qtbar-term) redraws it from a snapshot.
 
-I put together [69 cases](https://github.com/Qwantime/broken-streams#cut) for testing AI clients. You can replay them locally with Node.js, one byte at a time, without a model or an API key.
-
-</details>
-
-### What happens when plans change?
-
-- **A filmmaker rewrites one line.** [Change a caption in Creator Pulse](https://qt.studio/work/creator-pulse/) and the rest of the cut stays put. No new model call.
-- **An editor rebuilds the front page during a migration.** My [WordPress to Payload importer](https://qt.studio/work/cms-migration/) preserved those edits as new stories arrived. Nine conflicts needed a human decision in the test run.
-- **I close my terminal while an agent is working.** [qtbar-term](https://github.com/Qwantime/qtbar-term) restores the screen when I come back. I wrote it in Rust with just the standard library. [QtClean](https://github.com/Qwantime/qtclean) shows what those sessions left on disk.
-
-### Fixes that shipped
-
-I fixed how [FastMCP](https://github.com/punkpeye/fastmcp/pull/789) reports the address a client used and helped [mcp-remote](https://github.com/punkpeye/mcp-remote/pull/435) recover concurrent requests after a session expires.
-
-Other merged fixes keep [old cursor replies out of a shell](https://github.com/dreamshiftdev/dreamshift/pull/7534), [emoji aligned in terminal images](https://github.com/tailor-platform/e2g/pull/30) and [storyboard images attached when a video moves](https://github.com/blotato/contentskills/pull/162).
+**Merged fixes**  [FastMCP](https://github.com/punkpeye/fastmcp/pull/789) / [mcp-remote](https://github.com/punkpeye/mcp-remote/pull/435) / [Dreamshift](https://github.com/dreamshiftdev/dreamshift/pull/7534) / [e2g](https://github.com/tailor-platform/e2g/pull/30) / [ContentSkills](https://github.com/blotato/contentskills/pull/162)
